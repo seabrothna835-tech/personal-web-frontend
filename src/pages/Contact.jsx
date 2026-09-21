@@ -18,9 +18,9 @@ function Contact() {
 
         emailjs.sendForm(
             "service_lf03wy6",
-            "template_xfu219c",
+            "template_r4aitj7",
             form.current,
-            "06iSfigLaq6RGa0SN"
+            "twTB3RcD_3RPUtmK1"
         )
         .then(() => {
             setStatus("Message sent successfully");
