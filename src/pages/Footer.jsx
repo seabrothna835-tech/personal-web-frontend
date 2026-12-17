@@ -1,63 +1,59 @@
-import React from "react";
-import { FaGithub, FaFacebook, FaTelegram, FaEnvelope } from "react-icons/fa";
+import { FaArrowUp, FaEnvelope, FaFacebook, FaGithub, FaTelegram } from "react-icons/fa";
+
+const links = [
+  ["About", "#about"],
+  ["Journey", "#education"],
+  ["Skills", "#skills"],
+  ["Projects", "#projects"],
+  ["Contact", "#contact"],
+];
+
+const socials = [
+  { label: "GitHub", href: "https://github.com/seabrothna835-tech", icon: <FaGithub /> },
+  { label: "Facebook", href: "https://www.facebook.com/share/1HSNovuqV2/", icon: <FaFacebook /> },
+  { label: "Telegram", href: "https://t.me/+855965668263", icon: <FaTelegram /> },
+  { label: "Email", href: "mailto:seabrothna835@gmail.com", icon: <FaEnvelope /> },
+];
 
 function Footer() {
-    return (
-        <footer className="bg-gray-900 text-gray-300 pt-10">
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
-            <div>
-            <h1 className="text-2xl font-bold text-white">Seab Rothna</h1>
-            <p className="mt-3 text-sm text-gray-400">
-                Frontend Developer passionate about building modern web applications
-                using React, Tailwind, and JavaScript.
-            </p>
-            </div>
-
-            {/* Quick Links */}
-            <div>
-            <h2 className="text-lg font-semibold text-white mb-3">Quick Links</h2>
-            <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-white">Home</a></li>
-                <li><a href="#about" className="hover:text-white">About</a></li>
-                <li><a href="#education" className="hover:text-white">Education</a></li>
-                <li><a href="#skills" className="hover:text-white">Skills</a></li>
-                <li><a href="#contact" className="hover:text-white">Contact</a></li>
-            </ul>
-            </div>
-
-            {/* Contact + Social */}
-            <div>
-            <h2 className="text-lg font-semibold text-white mb-3">Contact</h2>
-            
-            <p className="text-sm flex items-center gap-2">
-                <FaEnvelope /> seabrothna0@gmail.com
-            </p>
-
-            <div className="flex gap-4 mt-4 text-xl">
-                <a href="https://github.com/" target="_blank" rel="noreferrer"
-                className="hover:text-white">
-                <FaGithub />
-                </a>
-
-                <a href="https://facebook.com/" target="_blank" rel="noreferrer"
-                className="hover:text-blue-500">
-                <FaFacebook />
-                </a>
-
-                <a href="https://t.me/" target="_blank" rel="noreferrer"
-                className="hover:text-sky-400">
-                <FaTelegram />
-                </a>
-            </div>
-            </div>
+  return (
+    <footer className="relative border-t border-line bg-bg-alt py-12">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent opacity-60" />
+      <div className="mx-auto flex w-[min(1160px,calc(100%_-_48px))] items-center justify-between gap-8 max-md:flex-col max-md:items-start">
+        <div>
+          <a className="text-lg font-extrabold tracking-[0.12em] text-fg no-underline" href="#home">
+            ROTHNA<span className="text-accent">.</span>
+          </a>
+          <p className="mb-0 mt-2 max-w-[280px] text-sm text-muted">Crafting clean, reliable and thoughtful web experiences.</p>
         </div>
-
-        {/* Bottom bar */}
-        <div className="border-t border-gray-700 mt-8 pt-4 text-center text-sm text-gray-500">
-            © {new Date().getFullYear()} Seab Rothna. All rights reserved.
+        <nav className="flex flex-wrap items-center gap-6" aria-label="Footer navigation">
+          {links.map(([label, href]) => (
+            <a className="text-sm text-muted no-underline transition hover:text-accent" href={href} key={href}>{label}</a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-muted transition hover:-translate-y-1 hover:border-accent hover:text-accent"
+              href={social.href}
+              target={social.href.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              aria-label={social.label}
+              key={social.label}
+            >
+              {social.icon}
+            </a>
+          ))}
         </div>
-        </footer>
-    );
+      </div>
+      <div className="mx-auto mt-10 flex w-[min(1160px,calc(100%_-_48px))] items-center justify-between gap-4 border-t border-line pt-6 text-xs text-subtle">
+        <span>© {new Date().getFullYear()} Rothna Seab. All rights reserved.</span>
+        <a className="group inline-flex items-center gap-2 text-subtle no-underline transition hover:text-accent" href="#home">
+          Back to top <FaArrowUp className="transition-transform group-hover:-translate-y-1" />
+        </a>
+      </div>
+    </footer>
+  );
 }
 
 export default Footer;

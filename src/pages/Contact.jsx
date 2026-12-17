@@ -1,108 +1,111 @@
-import React, { useRef, useState } from "react";
-import { MdLocationOff, MdPhoneCallback, MdEmail } from "react-icons/md";
+import { useRef, useState } from "react";
+import { FaPaperPlane } from "react-icons/fa";
+import { MdEmail, MdLocationOn, MdPhone } from "react-icons/md";
 import emailjs from "@emailjs/browser";
+import SectionHeading from "../components/SectionHeading";
+import spotlight from "../components/spotlight";
+
+const details = [
+  { icon: <MdEmail />, label: "Email", value: "seabrothna835@gmail.com", href: "mailto:seabrothna835@gmail.com" },
+  { icon: <MdPhone />, label: "Phone", value: "+855 93 444 534", href: "tel:+85593444534" },
+  { icon: <MdLocationOn />, label: "Location", value: "Phnom Penh, Cambodia" },
+];
+
+const inputClass =
+  "w-full rounded-xl border border-line bg-bg/60 px-4 text-sm text-fg outline-none transition placeholder:text-subtle focus:border-accent focus:ring-4 focus:ring-accent/15";
 
 function Contact() {
-    const form = useRef();
-    const [status, setStatus] = useState("");
+  const form = useRef(null);
+  const [status, setStatus] = useState({ type: "", text: "" });
+  const [sending, setSending] = useState(false);
 
-    const contactDetails = [
-        { icon: <MdLocationOff />, type: "Location", value: "Phnom Penh, Cambodia" },
-        { icon: <MdEmail />, type: "Email", value: "seabrothna835 @gmail.com" },
-        { icon: <MdPhoneCallback />, type: "Phone", value: "093 444 534" }
-    ];
+  const sendEmail = async (event) => {
+    event.preventDefault();
+    setSending(true);
+    setStatus({ type: "", text: "Sending your message…" });
 
-    const sendEmail = (e) => {
-        e.preventDefault();
-        setStatus("Sending...");
+    try {
+      await emailjs.sendForm("service_lf03wy6", "template_r4aitj7", form.current, "twTB3RcD_3RPUtmK1");
+      setStatus({ type: "success", text: "Thank you! Your message has been sent — I’ll get back to you soon." });
+      form.current.reset();
+    } catch (error) {
+      console.error("Could not send contact message:", error);
+      setStatus({ type: "error", text: "Sorry, your message couldn’t be sent. Please try again or email me directly." });
+    } finally {
+      setSending(false);
+    }
+  };
 
-        emailjs.sendForm(
-            "service_lf03wy6",
-            "template_r4aitj7",
-            form.current,
-            "twTB3RcD_3RPUtmK1"
-        )
-        .then(() => {
-            setStatus("Message sent successfully");
-            form.current.reset();
-        })
-        .catch((error) => {
-            console.log(error);
-            setStatus("Failed to send");
-        });
-    };
-
-    return (
-        <div className="pt-20">
-            <p className="uppercase text-3xl text-white font-bold text-center">
-                Contact me
-            </p>
-
-            <p className="text-white text-center mt-4 ml-[20%] mr-[20%]">
-                Thank you for visiting my website. Feel free to contact me.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 gap-4 mt-10 mr-[10%] ml-[10%] pt-5 bg-gray-800 rounded-lg">
-
-                {/* CONTACT DETAILS */}
-                <div className="p-5">
-                    <p className="text-2xl text-white font-bold mb-4">
-                        Contact details
-                    </p>
-
-                    {contactDetails.map((detail, index) => (
-                        <div key={index} className="text-white mb-3">
-                            <p className="font-bold flex items-center gap-2 text-lg">
-                                {detail.icon} {detail.type}:
-                            </p>
-                            <p className="text-lg ml-6">{detail.value}</p>
-                        </div>
-                    ))}
-                </div>
-
-                {/* FORM */}
-                <div className="p-5">
-                    <p className="text-2xl text-white font-bold mb-4">
-                        Send me a message
-                    </p>
-
-                    <form ref={form} className="space-y-4" onSubmit={sendEmail}>
-
-                        <input
-                            type="text"
-                            name="name"
-                            placeholder="Your Name"
-                            required
-                            className="w-full px-3 py-2 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-
-                        <input
-                            type="email"
-                            name="email"
-                            placeholder="Your Email"
-                            required
-                            className="w-full px-3 py-2 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-
-                        <textarea
-                            name="message"
-                            rows="4"
-                            placeholder="Your Message"
-                            required
-                            className="w-full px-3 py-2 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
-
-                        <button
-                            type="submit"
-                            className="bg-blue-800 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition"
-                        >
-                            Send Message
-                        </button>
-                    </form>
-                </div>
-            </div>
+  return (
+    <div className="mx-auto grid w-[min(1160px,calc(100%_-_48px))] grid-cols-[0.9fr_1.1fr] items-start gap-[clamp(40px,7vw,90px)] max-md:grid-cols-1">
+      <div>
+        <SectionHeading
+          index="06"
+          eyebrow="Contact"
+          title="Let’s build something"
+          highlight="great together."
+          intro="I’m currently open to internships, freelance projects and junior developer roles. Have a question or an idea? My inbox is always open."
+        />
+        <div className="mt-10 grid gap-4">
+          {details.map((detail, i) => {
+            const content = (
+              <>
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-accent/15 text-xl text-accent transition group-hover:bg-accent group-hover:text-accent-fg">
+                  {detail.icon}
+                </span>
+                <span>
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-subtle">{detail.label}</span>
+                  <span className="mt-0.5 block text-sm font-semibold text-fg">{detail.value}</span>
+                </span>
+              </>
+            );
+            const className = "card reveal group flex items-center gap-4 rounded-2xl p-4 no-underline";
+            const style = { "--delay": `${i * 90}ms` };
+            return detail.href ? (
+              <a className={className} style={style} href={detail.href} onMouseMove={spotlight} key={detail.label}>{content}</a>
+            ) : (
+              <div className={className} style={style} onMouseMove={spotlight} key={detail.label}>{content}</div>
+            );
+          })}
         </div>
-    );
+      </div>
+
+      <form className="card reveal grid gap-4 rounded-3xl p-[clamp(22px,4vw,38px)]" style={{ "--delay": "150ms" }} ref={form} onSubmit={sendEmail}>
+        <div>
+          <h3 className="m-0 text-xl font-bold text-fg">Send me a message</h3>
+          <p className="m-0 mt-1.5 text-sm text-muted">I usually reply within 24 hours.</p>
+        </div>
+        <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
+          <label className="grid gap-2 text-xs font-semibold text-muted">
+            Name
+            <input className={`${inputClass} min-h-[50px]`} type="text" name="name" placeholder="Your full name" required />
+          </label>
+          <label className="grid gap-2 text-xs font-semibold text-muted">
+            Email
+            <input className={`${inputClass} min-h-[50px]`} type="email" name="email" placeholder="you@example.com" required />
+          </label>
+        </div>
+        <label className="grid gap-2 text-xs font-semibold text-muted">
+          Message
+          <textarea className={`${inputClass} min-h-[150px] resize-y py-3`} name="message" rows="5" placeholder="Tell me about your project, role or idea…" required />
+        </label>
+        <button
+          className="group inline-flex min-h-[52px] w-fit items-center justify-center gap-3 rounded-full border-0 bg-accent px-7 text-sm font-bold text-accent-fg shadow-[0_10px_30px_-10px_var(--glow)] transition hover:-translate-y-1 hover:shadow-[0_16px_40px_-10px_var(--glow)] disabled:cursor-wait disabled:opacity-70"
+          type="submit"
+          disabled={sending}
+        >
+          {sending ? "Sending…" : "Send message"}
+          <FaPaperPlane className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1" />
+        </button>
+        <p
+          className={`m-0 min-h-5 text-sm ${status.type === "error" ? "text-red-400" : status.type === "success" ? "text-emerald-400" : "text-muted"}`}
+          aria-live="polite"
+        >
+          {status.text}
+        </p>
+      </form>
+    </div>
+  );
 }
 
 export default Contact;

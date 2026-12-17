@@ -1,153 +1,124 @@
 @import "tailwindcss";
-@keyframes colorChange {
-    0% {
-        color: rgb(236, 107, 107);
-    }
-    25% {
-        color: rgb(208, 50, 50);
-    }
-    50% {
-        color: rgb(150, 21, 16);
-    }
-    75% {
-        color: rgb(177, 33, 8);
-    }
-    100% {
-        color: rgb(235, 4, 4);
-    }
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Theme tokens ---------- */
+:root,
+[data-theme="light"] {
+  --bg: #f6f8fc;
+  --bg-alt: #edf1f8;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: #ffffff;
+  --line: rgba(15, 30, 70, 0.1);
+  --fg: #0b1530;
+  --muted: #4b5876;
+  --subtle: #8390a8;
+  --accent: #1d6fe0;
+  --accent-2: #0ea5e9;
+  --accent-fg: #ffffff;
+  --glow: rgba(29, 111, 224, 0.22);
+  --star: 30, 60, 130;
+  --wave-1: rgba(29, 111, 224, 0.16);
+  --wave-2: rgba(14, 165, 233, 0.22);
+  --wave-crest: rgba(29, 111, 224, 0.55);
+  color-scheme: light;
 }
 
-.animate-color {
-    animation: colorChange 5s infinite alternate;
-}
-.drop-shadow-text {
-    text-shadow:
-    0 0 10px rgba(164, 220, 96, 0.5),
-    0 0 20px rgba(195, 198, 95, 0.84),
-    0 0 40px rgb(208, 228, 94);
-}
-.typewriter {
-    overflow: hidden;
-    white-space: nowrap;
-    border-right: 3px solid white;
-    width: 0;
-    animation: typing 5s steps(25) forwards, blink 0.8s infinite;
-    }
-
-    @keyframes typing {
-    from {
-        width: 0;
-    }
-    to {
-        width: 100%;
-    }
-    }
-
-    @keyframes blink {
-    50% {
-        border-color: transparent;
-    }
+[data-theme="dark"] {
+  --bg: #03050c;
+  --bg-alt: #060a17;
+  --surface: rgba(14, 22, 46, 0.55);
+  --surface-strong: #0b1226;
+  --line: rgba(110, 160, 255, 0.13);
+  --fg: #e6edff;
+  --muted: #9aa8c7;
+  --subtle: #5f6d8c;
+  --accent: #4da3ff;
+  --accent-2: #5ee7ff;
+  --accent-fg: #03050c;
+  --glow: rgba(77, 163, 255, 0.45);
+  --star: 220, 232, 255;
+  --wave-1: rgba(18, 52, 140, 0.45);
+  --wave-2: rgba(30, 90, 220, 0.35);
+  --wave-crest: rgba(110, 200, 255, 0.95);
+  color-scheme: dark;
 }
 
-/* .marquee {
-    overflow: hidden;
-    white-space: nowrap;
-    width: 20%;
-    }
-
-    .marquee h2 {
-    display: inline-block;
-    padding-left: 100%;
-    animation: scrollText 12s linear infinite;
-    }
-
-    @keyframes scrollText {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
-} */
- .marquee {
-    display: inline-block;
-    animation: marquee 10s linear infinite;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-fg: var(--accent-fg);
+  --color-glow: var(--glow);
 }
 
-@keyframes marquee {
-    from {
-        transform: translateX(100%);
-    }
-    to {
-        transform: translateX(-100%);
-    }
-}
-.animated-border {
-    background: linear-gradient(
-        90deg,
-        #ff0000,
-        #00ffff,
-        #ff00ff,
-        #ffff00,
-        #ff0000
-    );
-    background-size: 300% 300%;
-    animation: borderMove 4s linear infinite;
+@theme {
+  --font-sans: "Plus Jakarta Sans", Inter, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --animate-page-arrive: page-arrive 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-arrow-drift: arrow-drift 1.6s ease-in-out infinite;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-pulse-ring: pulse-ring 2.2s ease-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
 }
 
-@keyframes borderMove {
-    0% {
-        background-position: 0% 50%;
-    }
-    50%{
-        background-position: 50% 100%;
-    }
-    100% {
-        background-position: 100% 50%;
-    }
+@layer base {
+  :root {
+    font-family: var(--font-sans);
+    color: var(--fg);
+    background: var(--bg);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    transition: background-color 400ms ease, color 400ms ease;
+  }
+
+  button,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    color: var(--accent-fg);
+    background: var(--accent);
+  }
 }
 
-
-
-.moving-border {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-}
-
-.moving-border::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    padding: 2px;
-    border-radius: 16px;
-
-    background: linear-gradient(
-        90deg,
-        red,
-        cyan,
-        lime,
-        yellow,
-        red
-    );
-
-    background-size: 300% 300%;
-    animation: borderAnimation 2s linear infinite;
-
-    /* show only border */
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-
-    pointer-events: none;
-}
-
-@keyframes borderAnimation {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    100% {
-        background-position: 300% 50%;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

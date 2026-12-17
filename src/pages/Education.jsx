@@ -1,61 +1,87 @@
-import React from 'react'
-import { MdOutlineDateRange } from "react-icons/md";
+import { FaBriefcase, FaGraduationCap } from "react-icons/fa";
+import SectionHeading from "../components/SectionHeading";
+import spotlight from "../components/spotlight";
 
-function Education() {
-    const educations = [
-        {icon:<MdOutlineDateRange/> ,date: "2024-Present", school:"University",desc:"Study at Royal University of Phnom Penh(RUPP) on major of computer science"},
-        {icon:<MdOutlineDateRange/> ,date: "2019-2024", school:"High School",desc:"Graduated at Hun Sen Takok High School"},
-        {icon:<MdOutlineDateRange/> ,date: "2013-2019", school:"Primary School",desc:"Graduated at Svay OukDom primary school"},
-    ];
-    const exps = [
-        {icon:<MdOutlineDateRange/> ,date: "2024-Present",place:"ppap",desc:"I am working at PPAP since I studied first year at RUPP"},
-        {icon:<MdOutlineDateRange/> ,date: "2025-Present",place:"ETEC",desc:"At hear, I am Learning about C/C++ , Java, HTML, CSS, JAVASCRIPT"}
-    ];
-    const [stepsCount, setStepsCount] = React.useState(5);
-    const [stepsGap, setStepsGap] = React.useState(7);
-    return (
-        <div className='pt-20'>
-            <h1 className="uppercase text-4xl text-center font-bold text-white">My journey</h1>
-            <div className='mr-[10%] ml-[10%]'>
-                <h1 className='uppercase pt-10 pb-5 text-3xl text-white font-bold'>education</h1>
-                {educations.map((edu, index) => (
-                    <div
-                        key={index}
-                        className="relative overflow-hidden border-3 border-white rounded-2xl p-5 group cursor-pointer"
-                    >
-                        {/* Animated Background */}
-                        <span className="absolute inset-0 bg-blue-300 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"></span>
-                        <div className="relative z-10">
-                            <div className='flex items-center gap-3 font-bold text-2xl'>
-                                <p className='text-blue-700'>{edu.icon}</p>
-                                <p >{edu.date}</p>
-                            </div>
-                            <p className='text-3xl font-bold ml-8'>{edu.school}</p>
-                            <p className='text-lg ml-8'>{edu.desc}</p>
-                        </div>
-                    </div>
-                ))}
-                <h1 className='uppercase pt-10 pb-5 text-3xl text-white font-bold'>experience & course</h1>
-                {exps.map((exp, index) => (
-                    <div
-                        key={index}
-                        className="relative overflow-hidden border-3 border-white rounded-2xl p-5 group cursor-pointer"
-                    >
-                        {/* Animated Background */}
-                        <span className="absolute inset-0 bg-blue-300 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"></span>
-                        <div className="relative z-10">
-                            <div className='flex items-center gap-3 font-bold text-2xl'>
-                                <p className='text-blue-700'>{exp.icon}</p>
-                                <p >{exp.date}</p>
-                            </div>
-                            <p className='text-3xl font-bold ml-8 uppercase'>{exp.place}</p>
-                            <p className='text-lg ml-8 '>{exp.desc}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
-    )
+const education = [
+  {
+    date: "2024 — Present",
+    title: "Bachelor of Computer Science",
+    place: "Royal University of Phnom Penh",
+    description:
+      "Building a strong foundation in algorithms, data structures, databases, software engineering and computer networks.",
+  },
+  {
+    date: "2019 — 2024",
+    title: "High School Diploma",
+    place: "Hun Sen Takok High School",
+    description:
+      "Graduated high school, where an early curiosity about computers grew into a clear goal of pursuing a career in technology.",
+  },
+  {
+    date: "2013 — 2019",
+    title: "Primary Education",
+    place: "Svay OukDom Primary School",
+    description: "Completed primary education and built the study habits that continue to guide my learning today.",
+  },
+];
+
+const experience = [
+  {
+    date: "2024 — Present",
+    title: "Professional Experience",
+    place: "PPAP",
+    description:
+      "Working professionally while completing my degree — strengthening time management, communication and teamwork in a real workplace environment.",
+  },
+  {
+    date: "2025 — Present",
+    title: "Software Development Training",
+    place: "ETEC Center",
+    description:
+      "Intensive hands-on training in C/C++, Java, HTML, CSS and JavaScript, focused on programming fundamentals, OOP and building real web projects.",
+  },
+];
+
+function Timeline({ icon, label, items }) {
+  return (
+    <div>
+      <h3 className="reveal mb-8 mt-0 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.18em] text-fg">
+        <span className="grid size-10 place-items-center rounded-xl bg-accent/15 text-accent">{icon}</span>
+        {label}
+      </h3>
+      <ol className="relative m-0 list-none space-y-6 p-0 pl-8 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-gradient-to-b before:from-accent before:via-accent-2/50 before:to-transparent">
+        {items.map((item, i) => (
+          <li className="reveal relative" style={{ "--delay": `${i * 110}ms` }} key={item.place}>
+            <span className="absolute -left-8 top-6 size-[15px] rounded-full border-[3px] border-bg bg-accent animate-pulse-ring" />
+            <article className="card rounded-2xl p-6" onMouseMove={spotlight}>
+              <p className="m-0 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">{item.date}</p>
+              <h4 className="mb-0 mt-2 text-lg font-bold text-fg">{item.title}</h4>
+              <p className="m-0 mt-1 text-sm font-semibold text-muted">{item.place}</p>
+              <p className="mb-0 mt-3 text-sm leading-[1.75] text-muted">{item.description}</p>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
 }
 
-export default Education
+function Education() {
+  return (
+    <div className="mx-auto w-[min(1160px,calc(100%_-_48px))]">
+      <SectionHeading
+        index="03"
+        eyebrow="Journey"
+        title="Education &"
+        highlight="experience."
+        intro="Every step has shaped how I learn, collaborate and approach new challenges. Here’s the path so far."
+      />
+      <div className="mt-14 grid grid-cols-2 gap-14 max-md:grid-cols-1">
+        <Timeline icon={<FaGraduationCap />} label="Education" items={education} />
+        <Timeline icon={<FaBriefcase />} label="Experience & Training" items={experience} />
+      </div>
+    </div>
+  );
+}
+
+export default Education;

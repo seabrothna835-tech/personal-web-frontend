@@ -1,16 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta property="og:title" content="My Portfolio" />
-  <meta property="og:description" content="My personal portfolio website" />
+  <meta name="description" content="Rothna Seab — Full Stack Developer and Computer Science student in Phnom Penh, Cambodia, building clean, responsive web applications." />
+  <meta property="og:title" content="Rothna Seab — Full Stack Developer" />
+  <meta property="og:description" content="Clean, responsive and user-focused web experiences, built with care." />
   <meta property="og:image" content="https://personal-web-frontend-blue.vercel.app/og-image.jpg" />
   <meta property="og:url" content="https://personal-web-frontend-blue.vercel.app" />
   <meta property="og:type" content="website" />
-  <title>web-rothna</title>
+  <meta name="theme-color" content="#03050c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+    } catch (e) { }
+  </script>
+  <title>Rothna Seab — Full Stack Developer</title>
 </head>
 
 <body>
