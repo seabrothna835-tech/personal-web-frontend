@@ -1,6 +1,7 @@
 import { FaArrowRight, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import SectionHeading from "../components/SectionHeading";
 import spotlight from "../components/spotlight";
+import { useState,useEffect  } from "react";
 
 // Replace links / descriptions with your own projects as you build them.
 const projects = [
@@ -36,6 +37,10 @@ const projects = [
 ];
 
 function Projects() {
+  const [count, setCount] = useState(projects.length);
+  useEffect(() => {
+    localStorage.setItem("count", count);
+  }, [count]);
   return (
     <div className="mx-auto w-[min(1160px,calc(100%_-_48px))]">
       <div className="flex flex-wrap items-end justify-between gap-6">

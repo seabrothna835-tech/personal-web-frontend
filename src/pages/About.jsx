@@ -15,10 +15,12 @@ const socialLinks = [
   { label: "TikTok", href: "https://www.tiktok.com/@ahnold30", image: tiktok },
 ];
 
+const countProject = localStorage.getItem("count");
+
 const stats = [
-  { value: 2, suffix: "+", label: "Years of hands-on coding" },
+  { value: 3, suffix: "+", label: "Years of hands-on coding" },
   { value: 10, suffix: "+", label: "Technologies explored" },
-  { value: 5, suffix: "+", label: "Projects built" },
+  { value: countProject, suffix: "+", label: "Projects built" },
   { value: 100, suffix: "%", label: "Commitment to quality" },
 ];
 

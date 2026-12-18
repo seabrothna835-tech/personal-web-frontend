@@ -402,7 +402,7 @@ function MainWeb() {
                 <div className="card absolute -left-8 top-[18%] z-10 rounded-2xl px-4 py-3 text-xs font-bold text-fg animate-float [animation-delay:-2s] max-sm:-left-2">
                   ⚛️ React JS
                 </div>
-                <div className="card absolute -right-8 top-[10%] z-10 rounded-2xl px-4 py-3 text-xs font-bold text-fg animate-float [animation-delay:-2s] max-sm:-left-2">
+                <div className="card absolute -right-8 top-[10%] z-10 rounded-2xl px-4 py-3 text-xs font-bold text-fg animate-float [animation-delay:-2s] max-sm:-right-2">
                   🍃 Spring Boot
                 </div>
                 <div className="card absolute -right-6 bottom-[22%] z-10 rounded-2xl px-4 py-3 text-xs font-bold text-fg animate-float [animation-delay:-4s] max-sm:-right-2">
