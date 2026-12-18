@@ -4,7 +4,9 @@ import { ConfigProvider, Modal, message, theme as antdTheme } from "antd";
 import axios from "axios";
 import { FaArrowDown, FaArrowRight, FaBars, FaCode, FaMoon, FaSun, FaTimes } from "react-icons/fa";
 import { GiBeamsAura } from "react-icons/gi";
-import picNobg from "../assets/images/myPic_skinwhite_removebg.png";
+// import picNobg from "../assets/images/myPic_skinwhite_removebg.png";
+import picNobg from "../assets/images/myPicLm17.png";
+import profileImage from "../assets/images/myPic_uniform.jpg";
 import Starfield from "../components/Starfield";
 import OceanWaves from "../components/OceanWaves";
 import About from "./About";
@@ -265,7 +267,8 @@ function MainWeb() {
         >
           <a className="group inline-flex items-center gap-2.5 text-[15px] font-extrabold tracking-[0.12em] text-fg no-underline" href="#home" onClick={closeMenu} aria-label="Rothna home">
             <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-accent-2 text-xl text-accent-fg shadow-[0_0_20px_var(--glow)] transition-transform duration-500 group-hover:rotate-[-12deg] group-hover:scale-110">
-              <GiBeamsAura />
+              {/* <GiBeamsAura /> */}
+              <img src={profileImage} alt="Rothna" className="size-full rounded-xl object-cover" />
             </span>
             ROTHNA<span className="-ml-2 text-accent">.</span>
           </a>
@@ -397,7 +400,10 @@ function MainWeb() {
                   </div>
                 </div>
                 <div className="card absolute -left-8 top-[18%] z-10 rounded-2xl px-4 py-3 text-xs font-bold text-fg animate-float [animation-delay:-2s] max-sm:-left-2">
-                  ⚛️ React
+                  ⚛️ React JS
+                </div>
+                <div className="card absolute -right-8 top-[10%] z-10 rounded-2xl px-4 py-3 text-xs font-bold text-fg animate-float [animation-delay:-2s] max-sm:-left-2">
+                  🍃 Spring Boot
                 </div>
                 <div className="card absolute -right-6 bottom-[22%] z-10 rounded-2xl px-4 py-3 text-xs font-bold text-fg animate-float [animation-delay:-4s] max-sm:-right-2">
                   🐘 PostgreSQL
