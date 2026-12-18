@@ -95,6 +95,10 @@
     transition: background-color 400ms ease, color 400ms ease;
   }
 
+  html[lang="km"] body {
+    font-family: "Noto Sans Khmer", "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  }
+
   button,
   input,
   textarea {

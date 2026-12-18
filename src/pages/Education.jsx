@@ -1,6 +1,7 @@
 import { FaBriefcase, FaGraduationCap } from "react-icons/fa";
 import SectionHeading from "../components/SectionHeading";
 import spotlight from "../components/spotlight";
+import { useLanguage } from "../LanguageContext";
 
 const education = [
   {
@@ -43,21 +44,22 @@ const experience = [
 ];
 
 function Timeline({ icon, label, items }) {
+  const { t } = useLanguage();
   return (
     <div>
       <h3 className="reveal mb-8 mt-0 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.18em] text-fg">
         <span className="grid size-10 place-items-center rounded-xl bg-accent/15 text-accent">{icon}</span>
-        {label}
+        {t(label)}
       </h3>
       <ol className="relative m-0 list-none space-y-6 p-0 pl-8 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-gradient-to-b before:from-accent before:via-accent-2/50 before:to-transparent">
         {items.map((item, i) => (
           <li className="reveal relative" style={{ "--delay": `${i * 110}ms` }} key={item.place}>
             <span className="absolute -left-8 top-6 size-[15px] rounded-full border-[3px] border-bg bg-accent animate-pulse-ring" />
             <article className="card rounded-2xl p-6" onMouseMove={spotlight}>
-              <p className="m-0 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">{item.date}</p>
-              <h4 className="mb-0 mt-2 text-lg font-bold text-fg">{item.title}</h4>
-              <p className="m-0 mt-1 text-sm font-semibold text-muted">{item.place}</p>
-              <p className="mb-0 mt-3 text-sm leading-[1.75] text-muted">{item.description}</p>
+              <p className="m-0 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">{item.date.replace("Present", t("Present"))}</p>
+              <h4 className="mb-0 mt-2 text-lg font-bold text-fg">{t(item.title)}</h4>
+              <p className="m-0 mt-1 text-sm font-semibold text-muted">{t(item.place)}</p>
+              <p className="mb-0 mt-3 text-sm leading-[1.75] text-muted">{t(item.description)}</p>
             </article>
           </li>
         ))}

@@ -2,6 +2,122 @@
   min-height: 100vh;
 }
 
+.language-switch {
+  position: relative;
+  display: inline-flex;
+  width: 82px;
+  height: 40px;
+  align-items: center;
+  justify-content: space-around;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 700 11px "Noto Sans Khmer", "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+  transition: border-color 250ms ease, color 250ms ease;
+}
+
+.language-switch:hover { border-color: var(--accent); }
+.language-switch > span:not(.language-switch-thumb) { z-index: 1; transition: color 250ms ease; }
+.language-switch > .is-active { color: var(--accent-fg); }
+.language-switch-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 34px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent);
+  transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.language-switch-thumb.is-khmer { transform: translateX(38px); }
+
+.feedback-modal .ant-modal-content {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface-strong);
+  box-shadow: 0 28px 90px -28px rgba(0, 0, 0, 0.72), 0 0 55px -35px var(--glow);
+}
+
+.feedback-modal .ant-modal-content::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+  content: "";
+}
+
+.feedback-modal .ant-modal-header {
+  margin: 0;
+  padding: 25px 28px 20px;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+.feedback-modal { font-family: "Noto Sans Khmer", "Plus Jakarta Sans", Inter, sans-serif; }
+.feedback-modal .ant-modal-title { color: var(--fg); }
+.feedback-modal .ant-modal-close { top: 19px; right: 18px; color: var(--muted); }
+.feedback-modal .ant-modal-close:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.feedback-modal .ant-modal-body { padding: 24px 28px 27px; }
+.feedback-modal .ant-modal-footer { margin: 0; padding: 18px 28px 24px; border-top: 1px solid var(--line); }
+
+.feedback-cancel,
+.feedback-submit {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 18px;
+  border-radius: 13px;
+  font: 700 13px "Plus Jakarta Sans", "Noto Sans Khmer", sans-serif;
+  cursor: pointer;
+  transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.feedback-cancel {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+.feedback-cancel:hover:not(:disabled) { border-color: var(--accent); color: var(--fg); }
+.feedback-submit { border: 0; background: linear-gradient(100deg, var(--accent), var(--accent-2)); color: var(--accent-fg); box-shadow: 0 8px 24px -10px var(--glow); }
+.feedback-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 30px -10px var(--glow); }
+.feedback-cancel:disabled,
+.feedback-submit:disabled { cursor: wait; opacity: 0.65; }
+
+@media (max-width: 560px) {
+  .feedback-modal { max-width: calc(100vw - 24px); margin: 0 auto; }
+  .feedback-modal .ant-modal-header { padding: 22px 20px 17px; }
+  .feedback-modal .ant-modal-body { padding: 20px; }
+  .feedback-modal .ant-modal-footer { padding: 16px 20px 20px; }
+}
+
+/* Khmer needs more vertical room for stacked vowel and consonant marks. */
+html[lang="km"] #home {
+  align-items: flex-start;
+  padding-top: 9rem;
+  padding-bottom: 8rem;
+}
+
+html[lang="km"] #home h1 {
+  font-size: clamp(36px, 5.6vw, 68px);
+  line-height: 1.80;
+  letter-spacing: 0;
+}
+
+html[lang="km"] #home p {
+  line-height: 1.9;
+}
+
 /* ---------- Scroll reveal ---------- */
 .portfolio-page .reveal {
   opacity: 0;

@@ -1,5 +1,8 @@
+import { useLanguage } from "../LanguageContext";
+
 function Home() {
-    return <h1>Home Page</h1>;
+    const { t } = useLanguage();
+    return <h1>{t("Home Page")}</h1>;
 }
 
 export default Home;

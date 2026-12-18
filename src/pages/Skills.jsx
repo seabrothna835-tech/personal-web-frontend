@@ -3,6 +3,7 @@ import {
 } from "react-icons/si";
 import SectionHeading from "../components/SectionHeading";
 import spotlight from "../components/spotlight";
+import { useLanguage } from "../LanguageContext";
 
 // Edit the percentages to reflect your current confidence in each skill.
 const skills = [
@@ -12,6 +13,8 @@ const skills = [
   { name: "React", percent: 70 },
   { name: "Java", percent: 70 },
   { name: "PostgreSQL", percent: 80 },
+  { name: "Spring Boot", percent: 60 },
+  { name: "GitHub", percent: 80 },
 ];
 
 const toolbox = [
@@ -30,6 +33,7 @@ const toolbox = [
 ];
 
 function Skills() {
+  const { t } = useLanguage();
   return (
     <div className="mx-auto grid w-[min(1160px,calc(100%_-_48px))] grid-cols-[0.95fr_1.05fr] items-start gap-[clamp(40px,7vw,90px)] max-md:grid-cols-1">
       <div>
@@ -44,7 +48,7 @@ function Skills() {
           {skills.map((skill, i) => (
             <div key={skill.name}>
               <div className="mb-2.5 flex items-center justify-between text-sm">
-                <span className="font-semibold text-fg">{skill.name}</span>
+                <span className="font-semibold text-fg">{t(skill.name)}</span>
                 <span className="font-mono text-xs text-muted">{skill.percent}%</span>
               </div>
               <div className="h-2 overflow-visible rounded-full bg-line">
@@ -72,7 +76,7 @@ function Skills() {
             >
               {tool.icon}
             </span>
-            <span className="text-xs font-semibold text-muted transition group-hover:text-fg">{tool.name}</span>
+            <span className="text-xs font-semibold text-muted transition group-hover:text-fg">{t(tool.name)}</span>
           </div>
         ))}
       </div>

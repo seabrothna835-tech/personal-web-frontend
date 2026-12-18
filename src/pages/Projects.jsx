@@ -2,6 +2,7 @@ import { FaArrowRight, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import SectionHeading from "../components/SectionHeading";
 import spotlight from "../components/spotlight";
 import { useState,useEffect  } from "react";
+import { useLanguage } from "../LanguageContext";
 
 // Replace links / descriptions with your own projects as you build them.
 const projects = [
@@ -37,6 +38,7 @@ const projects = [
 ];
 
 function Projects() {
+  const { t } = useLanguage();
   const [count, setCount] = useState(projects.length);
   useEffect(() => {
     localStorage.setItem("count", count);
@@ -57,7 +59,7 @@ function Projects() {
           target="_blank"
           rel="noreferrer"
         >
-          <FaGithub /> View all on GitHub <FaArrowRight className="transition-transform group-hover:translate-x-1" />
+          <FaGithub /> {t("View all on GitHub")} <FaArrowRight className="transition-transform group-hover:translate-x-1" />
         </a>
       </div>
 
@@ -83,12 +85,12 @@ function Projects() {
                 <div className="mt-2 h-2 w-3/4 rounded bg-white/20" />
               </div>
               <span className="absolute left-4 top-4 rounded-full bg-black/25 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">
-                {project.category}
+                {t(project.category)}
               </span>
             </div>
             <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
-              <h3 className="m-0 text-lg font-bold text-fg">{project.title}</h3>
-              <p className="mb-0 mt-2.5 flex-1 text-sm leading-[1.75] text-muted">{project.description}</p>
+              <h3 className="m-0 text-lg font-bold text-fg">{t(project.title)}</h3>
+              <p className="mb-0 mt-2.5 flex-1 text-sm leading-[1.75] text-muted">{t(project.description)}</p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span className="rounded-full bg-accent/10 px-3 py-1 font-mono text-[11px] font-medium text-accent" key={tag}>
@@ -99,11 +101,11 @@ function Projects() {
               <div className="mt-5 flex items-center gap-5 border-t border-line pt-4 text-sm font-semibold">
                 {project.live && (
                   <a className="inline-flex items-center gap-2 text-fg no-underline transition hover:text-accent" href={project.live} target="_blank" rel="noreferrer">
-                    <FaExternalLinkAlt className="text-xs" /> Live demo
+                    <FaExternalLinkAlt className="text-xs" /> {t("Live demo")}
                   </a>
                 )}
                 <a className="inline-flex items-center gap-2 text-fg no-underline transition hover:text-accent" href={project.code} target="_blank" rel="noreferrer">
-                  <FaGithub /> Source
+                  <FaGithub /> {t("Source")}
                 </a>
               </div>
             </div>

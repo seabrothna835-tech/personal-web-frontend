@@ -7,6 +7,7 @@ import telegram from "../assets/socail_media/telegram.png";
 import tiktok from "../assets/socail_media/tiktok.png";
 import SectionHeading from "../components/SectionHeading";
 import spotlight from "../components/spotlight";
+import { useLanguage } from "../LanguageContext";
 
 const socialLinks = [
   { label: "Facebook", href: "https://www.facebook.com/share/1HSNovuqV2/", image: faceBook },
@@ -77,6 +78,8 @@ function Counter({ value, suffix }) {
 }
 
 function About() {
+  const { t } = useLanguage();
+  const name = t("Rothna Seab");
   return (
     <div className="mx-auto w-[min(1160px,calc(100%_-_48px))]">
       <div className="grid grid-cols-[0.85fr_1.15fr] items-center gap-[clamp(40px,7vw,96px)] max-md:grid-cols-1">
@@ -84,12 +87,12 @@ function About() {
           <div className="group relative">
             <div className="absolute -inset-3 rounded-[32px] bg-[conic-gradient(from_180deg,var(--accent),var(--accent-2),transparent,var(--accent))] opacity-40 blur-2xl transition-opacity duration-500 group-hover:opacity-70" />
             <div className="relative h-[440px] overflow-hidden rounded-[28px] border border-line bg-gradient-to-br from-accent/20 to-accent-2/10 max-sm:h-[360px]">
-              <img className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src={picDeveloper} alt="Rothna Seab at work as a developer" />
+              <img className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" src={picDeveloper} alt={t("Rothna Seab at work as a developer")} />
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg/80 to-transparent" />
             </div>
             <div className="card absolute -bottom-6 -right-6 rounded-2xl px-5 py-4 animate-float max-sm:-right-2">
-              <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-subtle">Currently</p>
-              <p className="m-0 mt-1 text-sm font-bold text-fg">Studying CS @ RUPP</p>
+              <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-subtle">{t("Currently")}</p>
+              <p className="m-0 mt-1 text-sm font-bold text-fg">{t("Studying CS @ RUPP")}</p>
             </div>
           </div>
           <div className="mt-12 flex justify-center gap-3">
@@ -117,20 +120,16 @@ function About() {
           />
           <div className="reveal mt-6 grid gap-4 text-[15px] leading-[1.9] text-muted" style={{ "--delay": "120ms" }}>
             <p className="m-0">
-              I’m <strong className="text-fg">Rothna Seab</strong>, a Computer Science student at the Royal University of
-              Phnom Penh and an aspiring Full Stack Developer based in Phnom Penh, Cambodia. I enjoy breaking complex
-              problems into simple, elegant solutions — and seeing them come to life in the browser.
+              {t("I’m")} <strong className="text-fg">{name}</strong>, {t("a Computer Science student at the Royal University of Phnom Penh and an aspiring Full Stack Developer based in Phnom Penh, Cambodia. I enjoy breaking complex problems into simple, elegant solutions — and seeing them come to life in the browser.")}
             </p>
             <p className="m-0">
-              My focus today is front-end development with React, backed by a solid foundation in Java, SQL and
-              core programming principles. I’m actively deepening my skills in back-end development, database design and
-              networking, with the goal of delivering complete, production-ready applications end to end.
+              {t("My focus today is front-end development with React, backed by a solid foundation in Java, SQL and core programming principles. I’m actively deepening my skills in back-end development, database design and networking, with the goal of delivering complete, production-ready applications end to end.")}
             </p>
           </div>
           <div className="reveal mt-7 flex flex-wrap gap-2.5" style={{ "--delay": "200ms" }}>
             {["Problem solver", "Fast learner", "Detail-oriented", "Team player"].map((item) => (
               <span className="rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-muted" key={item}>
-                {item}
+                {t(item)}
               </span>
             ))}
           </div>
@@ -140,10 +139,10 @@ function About() {
               href="/moder_cv.pdf"
               download="Rothna_Seab_CV.pdf"
             >
-              Download CV <FaDownload className="transition-transform group-hover:translate-y-0.5" />
+              {t("Download CV")} <FaDownload className="transition-transform group-hover:translate-y-0.5" />
             </a>
             <a className="text-sm font-bold text-fg no-underline transition hover:text-accent" href="#contact">
-              Hire me →
+              {t("Hire me →")}
             </a>
           </div>
         </div>
@@ -156,7 +155,7 @@ function About() {
             <p className="m-0 text-[clamp(30px,4vw,44px)] font-extrabold tracking-tight text-gradient">
               <Counter value={stat.value} suffix={stat.suffix} />
             </p>
-            <p className="m-0 mt-1 text-xs font-medium text-muted">{stat.label}</p>
+            <p className="m-0 mt-1 text-xs font-medium text-muted">{t(stat.label)}</p>
           </div>
         ))}
       </div>
@@ -176,8 +175,8 @@ function About() {
               <span className="grid size-12 place-items-center rounded-2xl bg-accent/15 text-xl text-accent transition duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-accent group-hover:text-accent-fg">
                 {service.icon}
               </span>
-              <h3 className="mb-0 mt-6 text-lg font-bold text-fg">{service.title}</h3>
-              <p className="mb-0 mt-3 text-sm leading-[1.75] text-muted">{service.text}</p>
+              <h3 className="mb-0 mt-6 text-lg font-bold text-fg">{t(service.title)}</h3>
+              <p className="mb-0 mt-3 text-sm leading-[1.75] text-muted">{t(service.text)}</p>
             </article>
           ))}
         </div>

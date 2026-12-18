@@ -4,6 +4,7 @@ import { MdEmail, MdLocationOn, MdPhone } from "react-icons/md";
 import emailjs from "@emailjs/browser";
 import SectionHeading from "../components/SectionHeading";
 import spotlight from "../components/spotlight";
+import { useLanguage } from "../LanguageContext";
 
 const details = [
   { icon: <MdEmail />, label: "Email", value: "seabrothna835@gmail.com", href: "mailto:seabrothna835@gmail.com" },
@@ -15,6 +16,7 @@ const inputClass =
   "w-full rounded-xl border border-line bg-bg/60 px-4 text-sm text-fg outline-none transition placeholder:text-subtle focus:border-accent focus:ring-4 focus:ring-accent/15";
 
 function Contact() {
+  const { t } = useLanguage();
   const form = useRef(null);
   const [status, setStatus] = useState({ type: "", text: "" });
   const [sending, setSending] = useState(false);
@@ -22,15 +24,15 @@ function Contact() {
   const sendEmail = async (event) => {
     event.preventDefault();
     setSending(true);
-    setStatus({ type: "", text: "Sending your message…" });
+    setStatus({ type: "", text: t("Sending your message…") });
 
     try {
       await emailjs.sendForm("service_lf03wy6", "template_r4aitj7", form.current, "twTB3RcD_3RPUtmK1");
-      setStatus({ type: "success", text: "Thank you! Your message has been sent — I’ll get back to you soon." });
+      setStatus({ type: "success", text: t("Thank you! Your message has been sent — I’ll get back to you soon.") });
       form.current.reset();
     } catch (error) {
       console.error("Could not send contact message:", error);
-      setStatus({ type: "error", text: "Sorry, your message couldn’t be sent. Please try again or email me directly." });
+      setStatus({ type: "error", text: t("Sorry, your message couldn’t be sent. Please try again or email me directly.") });
     } finally {
       setSending(false);
     }
@@ -54,8 +56,8 @@ function Contact() {
                   {detail.icon}
                 </span>
                 <span>
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-subtle">{detail.label}</span>
-                  <span className="mt-0.5 block text-sm font-semibold text-fg">{detail.value}</span>
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-subtle">{t(detail.label)}</span>
+                  <span className="mt-0.5 block text-sm font-semibold text-fg">{t(detail.value)}</span>
                 </span>
               </>
             );
@@ -72,29 +74,29 @@ function Contact() {
 
       <form className="card reveal grid gap-4 rounded-3xl p-[clamp(22px,4vw,38px)]" style={{ "--delay": "150ms" }} ref={form} onSubmit={sendEmail}>
         <div>
-          <h3 className="m-0 text-xl font-bold text-fg">Send me a message</h3>
-          <p className="m-0 mt-1.5 text-sm text-muted">I usually reply within 24 hours.</p>
+          <h3 className="m-0 text-xl font-bold text-fg">{t("Send me a message")}</h3>
+          <p className="m-0 mt-1.5 text-sm text-muted">{t("I usually reply within 24 hours.")}</p>
         </div>
         <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
           <label className="grid gap-2 text-xs font-semibold text-muted">
-            Name
-            <input className={`${inputClass} min-h-[50px]`} type="text" name="name" placeholder="Your full name" required />
+            {t("Name")}
+            <input className={`${inputClass} min-h-[50px]`} type="text" name="name" placeholder={t("Your full name")} required />
           </label>
           <label className="grid gap-2 text-xs font-semibold text-muted">
-            Email
-            <input className={`${inputClass} min-h-[50px]`} type="email" name="email" placeholder="you@example.com" required />
+            {t("Email")}
+            <input className={`${inputClass} min-h-[50px]`} type="email" name="email" placeholder={t("seabrothna@gmail.com")} required />
           </label>
         </div>
         <label className="grid gap-2 text-xs font-semibold text-muted">
-          Message
-          <textarea className={`${inputClass} min-h-[150px] resize-y py-3`} name="message" rows="5" placeholder="Tell me about your project, role or idea…" required />
+          {t("Message")}
+          <textarea className={`${inputClass} min-h-[150px] resize-y py-3`} name="message" rows="5" placeholder={t("Tell me about your project, role or idea…")} required />
         </label>
         <button
           className="group inline-flex min-h-[52px] w-fit items-center justify-center gap-3 rounded-full border-0 bg-accent px-7 text-sm font-bold text-accent-fg shadow-[0_10px_30px_-10px_var(--glow)] transition hover:-translate-y-1 hover:shadow-[0_16px_40px_-10px_var(--glow)] disabled:cursor-wait disabled:opacity-70"
           type="submit"
           disabled={sending}
         >
-          {sending ? "Sending…" : "Send message"}
+          {sending ? t("Sending…") : t("Send message")}
           <FaPaperPlane className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1" />
         </button>
         <p

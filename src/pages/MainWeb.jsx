@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ConfigProvider, Modal, message, theme as antdTheme } from "antd";
 import axios from "axios";
-import { FaArrowDown, FaArrowRight, FaBars, FaCode, FaMoon, FaSun, FaTimes } from "react-icons/fa";
+import { FaArrowDown, FaArrowRight, FaBars, FaCode, FaCommentDots, FaMoon, FaPaperPlane, FaSun, FaTimes } from "react-icons/fa";
 import { GiBeamsAura } from "react-icons/gi";
 // import picNobg from "../assets/images/myPic_skinwhite_removebg.png";
 import picNobg from "../assets/images/myPicLm17.png";
 import profileImage from "../assets/images/myPic_uniform.jpg";
 import Starfield from "../components/Starfield";
 import OceanWaves from "../components/OceanWaves";
+import { useLanguage } from "../LanguageContext";
+import { Header } from "../Data/HomePage";
 import About from "./About";
 import Contact from "./Contact";
 import Education from "./Education";
@@ -53,6 +55,10 @@ function useTypewriter(words) {
   }, [text, deleting, index, words]);
 
   return text;
+}
+
+function Typewriter({ words }) {
+  return useTypewriter(words);
 }
 
 const TELEGRAM_ENDPOINT = "/api/telegram";
@@ -125,6 +131,7 @@ function useVisitorTracker() {
 }
 
 function MainWeb() {
+  const { language, setLanguage, t } = useLanguage();
   useVisitorTracker();
   const [theme, setTheme] = useState(getInitialTheme);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -136,7 +143,7 @@ function MainWeb() {
   const [messageApi, contextHolder] = message.useMessage();
   const glowRef = useRef(null);
   const progressRef = useRef(null);
-  const role = useTypewriter(roles);
+  const localizedRoles = useMemo(() => roles.map(t), [language]);
 
   // Apply + persist theme
   useEffect(() => {
@@ -234,10 +241,10 @@ function MainWeb() {
       await axios.post(TELEGRAM_ENDPOINT, { message: adviceMessage });
       setFormData({ name: "", title: "", phone: "", email: "", description: "" });
       setAdviceOpen(false);
-      messageApi.success("Thank you for your feedback!");
+      messageApi.success(t("Thank you for your feedback!"));
     } catch (error) {
       console.error("Could not submit advice:", error);
-      messageApi.error("Couldn't send your feedback. Please try again.");
+      messageApi.error(t("Couldn't send your feedback. Please try again."));
     } finally {
       setSending(false);
     }
@@ -270,14 +277,14 @@ function MainWeb() {
               {/* <GiBeamsAura /> */}
               <img src={profileImage} alt="Rothna" className="size-full rounded-xl object-cover" />
             </span>
-            ROTHNA<span className="-ml-2 text-accent">.</span>
+            {Header[language === "km" ? "kh" : "en"].name}<span className="-ml-2 text-accent">.</span>
           </a>
 
           <nav
             className={`flex items-center gap-1 max-md:absolute max-md:inset-x-0 max-md:top-[calc(100%+8px)] max-md:grid max-md:rounded-2xl max-md:border max-md:border-line max-md:bg-bg/95 max-md:p-2 max-md:backdrop-blur-xl max-md:transition-all max-md:duration-300 ${
               menuOpen ? "max-md:visible max-md:translate-y-0 max-md:opacity-100" : "max-md:invisible max-md:-translate-y-3 max-md:opacity-0"
             }`}
-            aria-label="Main navigation"
+            aria-label={t("Main navigation")}
           >
             {navigation.map(([label, href]) => (
               <a
@@ -289,24 +296,28 @@ function MainWeb() {
                 onClick={closeMenu}
               >
                 {active === href && <span className="absolute inset-0 -z-10 rounded-lg bg-accent/12 ring-1 ring-accent/30" />}
-                {label}
+                {t(label)}
               </a>
             ))}
             <button
               className="ml-2 hidden min-h-10 items-center justify-center gap-2 rounded-full border-0 bg-fg px-4 text-xs font-bold text-bg transition hover:-translate-y-0.5 max-md:ml-0 max-md:mt-2 max-md:inline-flex lg:inline-flex"
               onClick={() => { setAdviceOpen(true); closeMenu(); }}
             >
-              Feedback <FaArrowRight />
+              {t("Feedback")} <FaArrowRight />
             </button>
           </nav>
 
           <div className="flex items-center gap-2">
+            <button className="language-switch" type="button" onClick={() => setLanguage(language === "en" ? "km" : "en")} aria-label={t("Switch language")} aria-pressed={language === "km"} title={t("Switch language")}>
+              <span className={`language-switch-thumb ${language === "km" ? "is-khmer" : ""}`} />
+              <span className={language === "en" ? "is-active" : ""}>EN</span><span className={language === "km" ? "is-active" : ""}>ខ្មែរ</span>
+            </button>
             <button
               className="group relative grid size-10 place-items-center overflow-hidden rounded-xl border border-line bg-surface text-fg transition hover:border-accent hover:text-accent"
               type="button"
               onClick={toggleTheme}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              title={isDark ? "Light mode" : "Dark mode"}
+              aria-label={t(isDark ? "Switch to light mode" : "Switch to dark mode")}
+              title={t(isDark ? "Light mode" : "Dark mode")}
             >
               <FaSun className={`absolute transition-all duration-500 ${isDark ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"}`} />
               <FaMoon className={`absolute transition-all duration-500 ${isDark ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"}`} />
@@ -314,7 +325,7 @@ function MainWeb() {
             <button
               className="hidden size-10 place-items-center rounded-xl border border-line bg-surface text-fg max-md:grid"
               type="button"
-              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              aria-label={t(menuOpen ? "Close navigation" : "Open navigation")}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
             >
@@ -344,32 +355,31 @@ function MainWeb() {
               <div className="relative z-10 max-md:text-center">
                 <p className="reveal mb-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-muted backdrop-blur">
                   <span className="relative size-2 rounded-full bg-emerald-400 animate-pulse-ring" />
-                  Available for internships &amp; freelance work
+                  {t("Available for internships & freelance work")}
                 </p>
-                <h1 className="reveal m-0 text-[clamp(42px,6.6vw,84px)] font-extrabold leading-[1.02] tracking-[-0.045em] text-fg" style={{ "--delay": "100ms" }}>
-                  Hi, I’m Rothna.
-                  <span className="mt-2 block text-gradient">I build for the web.</span>
+                <h1 className="reveal m-0 text-[clamp(36px,6.2vw,60px)] font-extrabold leading-[1.02] tracking-[-0.045em] text-fg" style={{ "--delay": "100ms" }}>
+                  {t("Hi, I’m Rothna.")}
+                  <span className="mt-2 block text-gradient">{t("I build for the web.")}</span>
                 </h1>
-                <p className="reveal mt-6 font-mono text-[clamp(15px,1.7vw,19px)] text-muted" style={{ "--delay": "200ms" }}>
-                  <span className="text-accent">&gt;</span> {role}
+                <p className="reveal mt-0 font-semibold text-[clamp(15px,1.7vw,19px)] text-muted" style={{ "--delay": "200ms" }}>
+                  <span className="text-accent">&gt;</span> <Typewriter key={language} words={localizedRoles} />
                   <span className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[3px] bg-accent animate-blink" />
                 </p>
                 <p className="reveal mt-5 max-w-[520px] text-base leading-[1.85] text-muted max-md:mx-auto" style={{ "--delay": "280ms" }}>
-                  A Computer Science student and developer from Phnom Penh, Cambodia, creating clean, responsive
-                  and user-focused web applications — with attention to every detail.
+                  {t("A Computer Science student and developer from Phnom Penh, Cambodia, creating clean, responsive and user-focused web applications — with attention to every detail.")}
                 </p>
                 <div className="reveal mt-9 flex flex-wrap items-center gap-4 max-md:justify-center" style={{ "--delay": "360ms" }}>
                   <a
                     className="group inline-flex min-h-[54px] items-center gap-3 rounded-full bg-gradient-to-r from-accent to-accent-2 px-7 text-sm font-bold text-accent-fg no-underline shadow-[0_0_40px_-8px_var(--glow)] transition hover:-translate-y-1 hover:shadow-[0_0_55px_-6px_var(--glow)]"
                     href="#projects"
                   >
-                    View my work <FaArrowRight className="transition-transform group-hover:translate-x-1" />
+                    {t("View my work")} <FaArrowRight className="transition-transform group-hover:translate-x-1" />
                   </a>
                   <a
                     className="inline-flex min-h-[54px] items-center gap-2 rounded-full border border-line bg-surface px-7 text-sm font-bold text-fg no-underline backdrop-blur transition hover:-translate-y-1 hover:border-accent hover:text-accent"
                     href="#contact"
                   >
-                    Get in touch
+                    {t("Get in touch")}
                   </a>
                 </div>
               </div>
@@ -379,8 +389,8 @@ function MainWeb() {
                 <div className="absolute size-[115%] rounded-full border border-dashed border-accent/25 animate-spin-slow" />
                 <div className="absolute size-[95%] rounded-full bg-[conic-gradient(from_0deg,var(--accent),var(--accent-2),transparent_60%,var(--accent))] opacity-30 blur-3xl" />
                 <div className="card relative w-full rounded-[28px] p-3 animate-float">
-                  <div className="flex items-center justify-between px-2 pb-3 pt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-subtle">
-                    <span>portfolio.jsx</span>
+                  <div className="flex items-center justify-between px-2 pb-3 pt-1 font-semibold text-[10px] uppercase tracking-[0.16em] text-subtle">
+                    <span>{t("portfolio.jsx")}</span>
                     <span className="flex gap-1.5">
                       <span className="size-2 rounded-full bg-red-400/80" />
                       <span className="size-2 rounded-full bg-amber-400/80" />
@@ -388,13 +398,13 @@ function MainWeb() {
                     </span>
                   </div>
                   <div className="relative flex h-[380px] justify-center overflow-hidden rounded-[20px] bg-[radial-gradient(ellipse_at_50%_30%,color-mix(in_srgb,var(--accent-2)_35%,transparent),transparent_60%),linear-gradient(160deg,color-mix(in_srgb,var(--accent)_45%,var(--bg-alt)),var(--bg-alt))] max-sm:h-[320px]">
-                    <img className="relative z-[1] h-full w-full object-contain object-bottom transition-transform duration-700 hover:scale-[1.04]" src={picNobg} alt="Portrait of Rothna Seab" />
+                    <img className="relative z-[1] h-full w-full object-contain object-bottom transition-transform duration-700 hover:scale-[1.04]" src={picNobg} alt={t("Portrait of Rothna Seab")} />
                   </div>
                   <div className="flex items-center gap-3 px-2 pb-1 pt-4">
                     <span className="grid size-10 place-items-center rounded-xl bg-accent/15 text-accent"><FaCode /></span>
                     <span>
-                      <strong className="block text-sm text-fg">Rothna Seab</strong>
-                      <small className="mt-0.5 block text-xs text-muted">Full Stack Developer</small>
+                      <strong className="block text-sm text-fg">{t("Rothna Seab")}</strong>
+                      <small className="mt-0.5 block text-xs text-muted">{t("Full Stack Developer")}</small>
                     </span>
                     <span className="ml-auto rounded-full bg-accent/10 px-3 py-1 font-mono text-[10px] font-semibold text-accent">2026</span>
                   </div>
@@ -414,9 +424,9 @@ function MainWeb() {
             <a
               className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted no-underline transition hover:text-accent"
               href="#about"
-              aria-label="Scroll to about section"
+              aria-label={t("Scroll to about section")}
             >
-              Scroll
+              {t("Scroll")}
               <FaArrowDown className="animate-arrow-drift text-accent" />
             </a>
           </section>
@@ -443,45 +453,60 @@ function MainWeb() {
         <Footer />
 
         <Modal
-          title={<span className="text-xl font-bold tracking-tight">Share your feedback</span>}
+          className="feedback-modal"
+          width={560}
+          title={(
+            <div className="flex items-center gap-3.5 pr-10">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent/15 text-xl text-accent">
+                <FaCommentDots />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-lg font-bold tracking-tight text-fg">{t("Share your feedback")}</span>
+                <span className="mt-0.5 block text-xs font-medium text-muted">{t("I’m always looking to improve. Share a suggestion, report an issue, or simply say hello.")}</span>
+              </span>
+            </div>
+          )}
           centered
           open={adviceOpen}
           onCancel={() => setAdviceOpen(false)}
-          onOk={handleAdviceSubmit}
-          okText={sending ? "Sending…" : "Send feedback"}
-          confirmLoading={sending}
+          footer={(
+            <div className="flex justify-end gap-3">
+              <button className="feedback-cancel" type="button" onClick={() => setAdviceOpen(false)} disabled={sending}>{t("Cancel")}</button>
+              <button className="feedback-submit" type="button" onClick={handleAdviceSubmit} disabled={sending}>
+                <FaPaperPlane className={sending ? "animate-pulse" : ""} />
+                {sending ? t("Sending…") : t("Send feedback")}
+              </button>
+            </div>
+          )}
         >
-          <p className="mb-5 mt-0 text-sm leading-relaxed opacity-70">
-            I’m always looking to improve. Share a suggestion, report an issue, or simply say hello.
-          </p>
-          <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-5 max-sm:grid-cols-1">
             {[
               ["name", "Your name", "text"],
               ["title", "Subject", "text"],
               ["phone", "Phone (optional)", "tel"],
               ["email", "Email (optional)", "email"],
             ].map(([name, label, type]) => (
-              <label className="grid gap-2 text-xs font-semibold" key={name}>
-                {label}
+              <label className="grid gap-2 text-xs font-semibold text-muted" key={name}>
+                {t(label)}
                 <input
-                  className="min-h-[46px] w-full rounded-xl border border-line bg-transparent px-4 text-sm outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15"
+                  className="min-h-[48px] w-full rounded-xl border border-line bg-bg/60 px-4 text-sm text-fg outline-none transition placeholder:text-subtle focus:border-accent focus:ring-4 focus:ring-accent/15"
                   name={name}
                   type={type}
                   value={formData[name]}
                   onChange={handleChange}
-                  placeholder={label}
+                  placeholder={t(label)}
                 />
               </label>
             ))}
-            <label className="col-span-2 grid gap-2 text-xs font-semibold max-sm:col-span-1">
-              Your message
+            <label className="col-span-2 grid gap-2 text-xs font-semibold text-muted max-sm:col-span-1">
+              {t("Your message")}
               <textarea
-                className="min-h-[120px] w-full resize-y rounded-xl border border-line bg-transparent px-4 py-3 text-sm outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15"
+                className="min-h-[132px] w-full resize-y rounded-xl border border-line bg-bg/60 px-4 py-3 text-sm text-fg outline-none transition placeholder:text-subtle focus:border-accent focus:ring-4 focus:ring-accent/15"
                 name="description"
                 rows="4"
                 value={formData.description}
                 onChange={handleChange}
-                placeholder="What’s on your mind?"
+                placeholder={t("What’s on your mind?")}
               />
             </label>
           </div>
