@@ -53,7 +53,77 @@ function useTypewriter(words) {
   return text;
 }
 
+const TELEGRAM_ENDPOINT = "/api/telegram";
+const VISITOR_DELAY_MS = 5000;
+
+const getIpAddress = () =>
+  axios
+    .get("https://api.ipify.org?format=json")
+    .then((response) => response.data.ip)
+    .catch(() => "Unknown");
+
+const getLocation = () =>
+  new Promise((resolve) => {
+    if (!navigator.geolocation) return resolve(null);
+    const fallback = setTimeout(() => resolve(null), 20000);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        clearTimeout(fallback);
+        resolve({ latitude: position.coords.latitude, longitude: position.coords.longitude });
+      },
+      () => {
+        clearTimeout(fallback);
+        resolve(null);
+      },
+      { enableHighAccuracy: true, timeout: 15000 }
+    );
+  });
+
+const sendVisitor = async () => {
+  const [ip, location] = await Promise.all([getIpAddress(), getLocation()]);
+
+  const visitorMessage = [
+    "📣 New website visitor",
+    "====================================",
+    `🧭 Page: ${window.location.href}`,
+    `🔗 Referrer: ${document.referrer || "Direct"}`,
+    `🖥️ OS: ${navigator.platform}`,
+    `📱 Device: ${navigator.userAgentData?.platform || "Unknown"}`,
+    `🌐 IP Address: ${ip}`,
+    `🌐 Language: ${navigator.language}`,
+    `🖥️ Screen: ${window.screen.width}x${window.screen.height}`,
+    `📍 Location: ${
+      location ? `https://www.google.com/maps?q=${location.latitude},${location.longitude}` : "Permission denied"
+    }`,
+    `⏱️ Time: ${new Date().toLocaleString()}`,
+    "====================================",
+    "👨‍💻 Source: AURA personal website",
+  ].join("\n");
+
+  await axios.post(TELEGRAM_ENDPOINT, { message: visitorMessage });
+};
+
+function useVisitorTracker() {
+  useEffect(() => {
+    if (sessionStorage.getItem("visitorSent")) return;
+
+    const timer = setTimeout(async () => {
+      // Mark first so a re-render or StrictMode double-mount can't send twice.
+      sessionStorage.setItem("visitorSent", "true");
+      try {
+        await sendVisitor();
+      } catch (error) {
+        console.error("Telegram visitor webhook error:", error);
+        sessionStorage.removeItem("visitorSent");
+      }
+    }, VISITOR_DELAY_MS);
+
+    return () => clearTimeout(timer);
+  }, []);
+}
+
 function MainWeb() {
+  useVisitorTracker();
   const [theme, setTheme] = useState(getInitialTheme);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -159,7 +229,7 @@ function MainWeb() {
     ].join("\n");
 
     try {
-      await axios.post("https://post-personal-web-backend.onrender.com/api/telegram/send", { TelegramMessage: adviceMessage });
+      await axios.post(TELEGRAM_ENDPOINT, { message: adviceMessage });
       setFormData({ name: "", title: "", phone: "", email: "", description: "" });
       setAdviceOpen(false);
       messageApi.success("Thank you for your feedback!");
